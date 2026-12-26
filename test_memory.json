@@ -1,0 +1,702 @@
+[
+  {
+    "task_id": 113,
+    "prompt": "Write a function to check if a string represents an integer or not.",
+    "code": "def check_integer(s):\n    try:\n        int(s)\n        return True\n    except ValueError:\n        return False\n\n# Test the function with the provided test case\nassert check_integer(\"python\") == False\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 61,
+    "prompt": "Write a python function to count the number of substrings with the sum of digits equal to their length.",
+    "code": "def count_Substrings(s):\n    n = len(s)\n    count = 0\n    for i in range(n):\n        sum_digits = 0\n        length = 0\n        for j in range(i, n):\n            sum_digits += int(s[j])\n            length += 1\n            if sum_digits == length:\n                count += 1\n    return count\n\n# Test the function with the provided test case\nassert count_Substrings('112112') == 6\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 406,
+    "prompt": "Write a python function to find whether the parity of a given number is odd.",
+    "code": "def find_Parity(number):\n    # Check if the number is odd\n    return number % 2 != 0\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 129,
+    "prompt": "Write a function to calculate whether the matrix is a magic square.",
+    "code": "def magic_square(matrix):\n    n = len(matrix)\n    \n    # Check if all rows have the same sum\n    row_sums = [sum(row) for row in matrix]\n    if len(set(row_sums)) != 1:\n        return False\n    \n    # Check if all columns have the same sum\n    col_sums = [sum(matrix[i][j] for i in range(n)) for j in range(n)]\n    if len(set(col_sums)) != 1:\n        return False\n    \n    # Calculate the sum of the main diagonal\n    main_diag_sum = sum(matrix[i][i] for i in range(n))\n    \n    # Calculate the sum of the anti-diagonal\n    anti_diag_sum = sum(matrix[i][n-i-1] for i in range(n))\n    \n    # Check if the main and anti-diagonal sums are the same\n    if main_diag_sum != anti_diag_sum:\n        return False\n    \n    return True\n\n# Test the function with the provided test case\nassert magic_square([[7, 12, 1, 14], [2, 13, 8, 11], [16, 3, 10, 5], [9, 6, 15, 4]]) == True\n",
+    "passed": false,
+    "error": "Failed: assert magic_square_test([[7, 12, 1, 14], [2, 13, 8, 11], [16, 3, 10, 5], [9, 6, 15, 4]])==True\nTraceback (most recent call last):\n  File \"<string>\", line 30, in <module>\nNameError: name 'magic_square_test' is not defined. Did you mean: 'magic_square'?\n"
+  },
+  {
+    "task_id": 119,
+    "prompt": "Write a python function to find the element that appears only once in a sorted array.",
+    "code": "def search(nums):\n    left, right = 0, len(nums) - 1\n    \n    while left < right:\n        mid = left + (right - left) // 2\n        \n        # Check if the middle element is equal to the next element\n        if nums[mid] == nums[mid + 1]:\n            # If they are equal, the single element must be in the right half\n            left = mid + 2\n        else:\n            # If they are not equal, the single element must be in the left half\n            right = mid\n    \n    # When left == right, we have found the single element\n    return nums[left]\n\n# Test the function\nassert search([1, 1, 2, 2, 3]) == 3\n",
+    "passed": false,
+    "error": "Failed: assert search([1,1,3,3,4,4,5,5,7,7,8]) == 8\nTraceback (most recent call last):\n  File \"<string>\", line 22, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 479,
+    "prompt": "Write a python function to find the first digit of a given number.",
+    "code": "def first_Digit(num):\n    # Convert the number to a string to easily access the first character\n    num_str = str(num)\n    \n    # Return the first character, which is the first digit of the number\n    return int(num_str[0])\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 88,
+    "prompt": "Write a function to get the frequency of all the elements in a list, returned as a dictionary.",
+    "code": "def freq_count(test_list):\n    # Use the Counter class from collections to count the frequency of each element\n    res = dict(Counter(test_list))\n    return res\n\n",
+    "passed": false,
+    "error": "Failed: assert freq_count([10,10,10,10,20,20,20,20,40,40,50,50,30])==({10: 4, 20: 4, 40: 2, 50: 2, 30: 1})\nTraceback (most recent call last):\n  File \"<string>\", line 8, in <module>\n  File \"<string>\", line 4, in freq_count\nNameError: name 'Counter' is not defined\n"
+  },
+  {
+    "task_id": 405,
+    "prompt": "Write a function to check whether an element exists within a tuple.",
+    "code": "def check_tuplex(test_tup, ele):\r\n    return ele in test_tup\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 77,
+    "prompt": "Write a python function to find whether a number is divisible by 11.",
+    "code": "def is_divisible_by_11(num):\n    # Convert the number to a string to iterate over digits\n    digits = str(num)\n    # Calculate the sum of digits at even and odd positions\n    sum_even = sum(int(digits[i]) for i in range(0, len(digits), 2))\n    sum_odd = sum(int(digits[i]) for i in range(1, len(digits), 2))\n    # Check if the difference between these sums is divisible by 11\n    return abs(sum_even - sum_odd) % 11 == 0\n",
+    "passed": false,
+    "error": "Failed: assert is_Diff (12345) == False\nTraceback (most recent call last):\n  File \"<string>\", line 11, in <module>\nNameError: name 'is_Diff' is not defined\n"
+  },
+  {
+    "task_id": 388,
+    "prompt": "Write a python function to find the highest power of 2 that is less than or equal to n.",
+    "code": "def highest_Power_of_2(n):\n    # Start from the largest power of 2 less than or equal to n\n    p = 1\n    while p <= n:\n        p *= 2\n    # Return the power of 2 just before it exceeds n\n    return p // 2\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 477,
+    "prompt": "Write a python function to convert the given string to lower case.",
+    "code": "def is_lower(str_val):\n    return str_val.lower()\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 447,
+    "prompt": "Write a function to find cubes of individual elements in a list.",
+    "code": "def cube_nums(test_list):\n    # Apply the cube function to each element in the list\n    res = [x**3 for x in test_list]\n    return res\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 273,
+    "prompt": "Write a function that takes in two tuples and subtracts the elements of the first tuple by the elements of the second tuple with the same index.",
+    "code": "def substract_elements(test_tup1, test_tup2):\n    # Use a list comprehension to subtract corresponding elements\n    res = tuple(a - b for a, b in zip(test_tup1, test_tup2))\n    return res\n\n# Test the function with the provided test case\nassert substract_elements((10, 4, 5), (2, 5, 18)) == (8, -1, -13)\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 71,
+    "prompt": "Write a function to sort a list of elements.",
+    "code": "def comb_sort(arr):\n    n = len(arr)\n    gap = n\n    shrink = 1.3\n    sorted = False\n\n    while not sorted:\n        gap = int(gap / shrink)\n        if gap < 1:\n            gap = 1\n\n        sorted = True\n        for i in range(0, n-gap):\n            if arr[i] > arr[i+gap]:\n                arr[i], arr[i+gap] = arr[i+gap], arr[i]\n                sorted = False\n\n    return arr\n",
+    "passed": false,
+    "error": "Failed: assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]\nTraceback (most recent call last):\n  File \"<string>\", line 21, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 286,
+    "prompt": "Write a function to find the largest sum of a contiguous array in the modified array which is formed by repeating the given array k times.",
+    "code": "def max_sub_array_sum_repeated(nums, k, n):\n    # Step 1: Find the maximum sum of the subarray in the original array\n    def max_sub_array_sum(nums):\n        max_ending_here = max_so_far = nums[0]\n        for num in nums[1:]:\n            max_ending_here = max(num, max_ending_here + num)\n            max_so_far = max(max_so_far, max_ending_here)\n        return max_so_far\n\n    # Step 2: Calculate the total sum of the original array\n    total_sum = sum(nums)\n\n    # Step 3: Check if the maximum sum can be achieved in one full traversal of the array\n    max_sum_one_traversal = max_sub_array_sum(nums)\n\n    # Step 4: If the maximum sum is greater than or equal to the total sum, return it\n    if max_sum_one_traversal >= total_sum * k:\n        return max_sum_one_traversal\n\n    # Step 5: Calculate the maximum sum that can be achieved by repeating the array k times\n    max_sum_k_times = total_sum * k - (k - 1) * max_sub_array_sum(nums)\n\n    return max_sum_k_times\n\n# Test the function\nassert max_sub_array_sum_repeated([10, 20, -30, -1], 4, 3) == 30\n",
+    "passed": false,
+    "error": "Failed: assert max_sub_array_sum_repeated([-1, 10, 20], 3, 2) == 59\nTraceback (most recent call last):\n  File \"<string>\", line 29, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 237,
+    "prompt": "Write a function that takes in a list of tuples and returns a dictionary mapping each unique tuple to the number of times it occurs in the list.",
+    "code": "def check_occurences(test_list):\r\n    res = {}\r\n    for ele in test_list:\r\n        if ele in res:\r\n            res[ele] += 1\r\n        else:\r\n            res[ele] = 1\r\n    return res\n",
+    "passed": false,
+    "error": "Failed: assert check_occurences([(3, 1), (1, 3), (2, 5), (5, 2), (6, 3)] ) == {(1, 3): 2, (2, 5): 2, (3, 6): 1}\nTraceback (most recent call last):\n  File \"<string>\", line 11, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 56,
+    "prompt": "Write a python function to check if a given number is one less than twice its reverse.",
+    "code": "def check(n):\r\n    return n == 2 * int(str(n)[::-1]) - 1\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 20,
+    "prompt": "Write a function to check if the given number is woodball or not.",
+    "code": "def is_woodall(n):\n    if n < 1:\n        return False\n    for i in range(1, n + 1):\n        if (i * 2**i - 1) == n:\n            return True\n    return False\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 72,
+    "prompt": "Write a python function to check whether the given number can be represented as the difference of two squares or not.",
+    "code": "def dif_Square(num): \n    for i in range(1, int(num**0.5) + 1): \n        if ((num - i*i) % 2 == 0): \n            return True\n    return False\n",
+    "passed": false,
+    "error": "Failed: assert dif_Square(10) == False\nTraceback (most recent call last):\n  File \"<string>\", line 8, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 109,
+    "prompt": "Write a python function to find the number of numbers with an odd value when rotating a binary string the given number of times.",
+    "code": "def odd_Equivalent(binary_string, num_rotations):\n    # Count the number of 1s in the binary string\n    count_ones = binary_string.count('1')\n    \n    # Determine if the number of 1s is odd or even\n    if count_ones % 2 == 0:\n        # If even, all rotations will have an even sum\n        return 0\n    else:\n        # If odd, all rotations will have an odd sum\n        return num_rotations\n\n# Test the function with the provided test case\nassert odd_Equivalent(\"011001\", 6) == 3\n",
+    "passed": false,
+    "error": "Failed: assert odd_Equivalent(\"011001\",6) == 3\nTraceback (most recent call last):\n  File \"<string>\", line 15, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 116,
+    "prompt": "Write a function to convert a given tuple of positive integers into a single integer.",
+    "code": "def tuple_to_int(tup):\n    return int(''.join(map(str, tup)))\n\n# Test the function with the provided test case\nassert tuple_to_int((1, 2, 3)) == 123\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 262,
+    "prompt": "Write a function that takes in a list and an integer L and splits the given list into two parts where the length of the first part of the list is L, and returns the resulting lists in a tuple.",
+    "code": "def split_two_parts(test_list, L):\n    # Split the list into two parts at index L and return them as a tuple\n    res = (test_list[:L], test_list[L:])\n    return res\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 291,
+    "prompt": "Write a function to find out the number of ways of painting the fence such that at most 2 adjacent posts have the same color for the given fence with n posts and k colors.",
+    "code": "def count_no_of_ways(n, k):\n    if n == 0:\n        return 0\n    if n == 1:\n        return k\n    \n    # Initialize the base cases\n    a, b = k, k * k\n    \n    # Iterate from 3 to n\n    for i in range(3, n + 1):\n        # The current number of ways is the sum of two cases:\n        # 1. The current post is different from the previous post\n        # 2. The current post is the same as the previous post\n        current = a * (k - 1) + b * (k - 1)\n        a, b = b, current\n    \n    return b\n\n# Test the function with the provided test case\nassert count_no_of_ways(2, 4) == 16\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 19,
+    "prompt": "Write a function to find whether a given array of integers contains any duplicate element.",
+    "code": "def test_duplicate(nums):\n    return len(nums) != len(set(nums))\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 278,
+    "prompt": "Write a function to find the number of elements that occurs before the tuple element in the given tuple.",
+    "code": "def count_first_elements(test_tup):\n    count = 0\n    for element in test_tup:\n        if not isinstance(element, tuple):\n            count += 1\n    return count\n\n# Test the function with the provided test case\nassert count_first_elements((1, 5, 7, (4, 6), 10)) == 3\n",
+    "passed": false,
+    "error": "Failed: assert count_first_elements((1, 5, 7, (4, 6), 10) ) == 3\nTraceback (most recent call last):\n  File \"<string>\", line 10, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 103,
+    "prompt": "Write a function to find the Eulerian number a(n, m).",
+    "code": "def eulerian_num(n, m):\n    # Initialize a 2D list to store the Eulerian numbers\n    E = [[0] * (m + 1) for _ in range(n + 1)]\n    \n    # Base cases\n    E[0][0] = 1\n    \n    # Fill the Eulerian number table\n    for i in range(1, n + 1):\n        for j in range(min(i, m + 1)):\n            E[i][j] = (i - 1) * (E[i - 1][j - 1] + E[i - 1][j])\n    \n    return E[n][m]\n\n# Test the function with the provided test case\nassert eulerian_num(3, 1) == 4\n",
+    "passed": false,
+    "error": "Failed: assert eulerian_num(3, 1) == 4\nTraceback (most recent call last):\n  File \"<string>\", line 17, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 398,
+    "prompt": "Write a function to compute the sum of digits of each number of a given list.",
+    "code": "def sum_of_digits(nums):\n    def sum_digits_helper(x):\n        return sum(int(digit) for digit in str(x))\n    \n    return [sum_digits_helper(x) for x in nums]\n\n# Test the function with the provided test case\nassert sum_of_digits([10, 2, 56]) == 14\n",
+    "passed": false,
+    "error": "Failed: assert sum_of_digits([10,2,56])==14\nTraceback (most recent call last):\n  File \"<string>\", line 9, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 306,
+    "prompt": "Write a function to find the maximum sum of increasing subsequence from prefix until ith index and also including a given kth element which is after i, i.e., k > i .",
+    "code": "def max_sum_increasing_subseq(nums, n, i, k):\n    # If the kth element is out of bounds, return -1\n    if k >= n or k < i:\n        return -1\n    \n    # Initialize variables to keep track of the maximum sum\n    max_sum = 0\n    current_sum = 0\n    \n    # Iterate through the prefix of the array until index k\n    for j in range(i, k + 1):\n        # Add the current element to the current sum\n        current_sum += nums[j]\n        # Update the maximum sum if the current sum is greater\n        max_sum = max(max_sum, current_sum)\n    \n    # Return the maximum sum found\n    return max_sum\n\n# Test the function with the provided test case\nassert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5], 7, 4, 6) == 11\n",
+    "passed": false,
+    "error": "Failed: assert max_sum_increasing_subseq([1, 101, 2, 3, 100, 4, 5 ], 7, 4, 6) == 11\nTraceback (most recent call last):\n  File \"<string>\", line 22, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 394,
+    "prompt": "Write a function to check if given tuple contains no duplicates.",
+    "code": "def check_distinct(test_tup):\r\n    return len(test_tup) == len(set(test_tup))\r\n\r\n# Test the function with the provided test case\r\nassert check_distinct((1, 4, 5, 6, 1, 4)) == False\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 464,
+    "prompt": "Write a function to check if all values are same in a dictionary.",
+    "code": "def check_value(dict1, val):\n    # Check if all values in the dictionary are equal to the given value\n    return all(value == val for value in dict1.values())\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 235,
+    "prompt": "Write a python function to set all even bits of a given number.",
+    "code": "def even_bit_set_number(n):\n    mask = (1 << 29) | (1 << 30) | (1 << 31)\n    return n | mask\n",
+    "passed": false,
+    "error": "Failed: assert even_bit_set_number(10) == 10\nTraceback (most recent call last):\n  File \"<string>\", line 6, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 111,
+    "prompt": "Write a function to find the common elements in given nested lists.",
+    "code": "def common_in_nested_lists(lists):\n    # Initialize an empty set to store common elements\n    common_elements = set()\n    \n    # Iterate over each sublist in the list of lists\n    for sublist in lists:\n        # Iterate over each element in the current sublist\n        for element in sublist:\n            # If the element is already in the set, it means it's common\n            if element in common_elements:\n                continue\n            # If the element is not in the set, check if it appears in all other sublists\n            for other_list in lists:\n                if element not in other_list:\n                    break\n            else:\n                # If the element is common across all sublists, add it to the set\n                common_elements.add(element)\n    \n    # Convert the set of common elements to a sorted list and return it\n    return sorted(list(common_elements))\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 245,
+    "prompt": "Write a function that takes an array and finds the maximum sum of a bitonic subsequence for the given array, where a sequence is bitonic if it is first increasing and then decreasing.",
+    "code": "def max_sum(arr):\n    n = len(arr)\n    \n    # Initialize the inc array with 1s, as the minimum length of an increasing subsequence ending at any index is 1\n    inc = [1] * n\n    \n    # Initialize the dec array with 1s, as the minimum length of a decreasing subsequence starting at any index is 1\n    dec = [1] * n\n    \n    # Fill the inc array\n    for i in range(1, n):\n        for j in range(i):\n            if arr[i] > arr[j]:\n                inc[i] = max(inc[i], inc[j] + 1)\n    \n    # Fill the dec array\n    for i in range(n - 2, -1, -1):\n        for j in range(i + 1, n):\n            if arr[i] > arr[j]:\n                dec[i] = max(dec[i], dec[j] + 1)\n    \n    # Find the maximum sum of a bitonic subsequence\n    max_sum = 0\n    for i in range(n):\n        max_sum = max(max_sum, inc[i] + dec[i] - 1)  # Subtract 1 to avoid counting the common element twice\n    \n    return max_sum\n\n# Test the function with the provided test case\nassert max_sum([1, 15, 51, 45, 33, 100, 12, 18, 9]) == 194\n",
+    "passed": false,
+    "error": "Failed: assert max_sum([1, 15, 51, 45, 33, 100, 12, 18, 9]) == 194\nTraceback (most recent call last):\n  File \"<string>\", line 31, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 285,
+    "prompt": "Write a function that checks whether a string contains the 'a' character followed by two or three 'b' characters.",
+    "code": "import re\n\ndef text_match_two_three(text):\n    # Use regular expression to search for 'ab' followed by 2 or 3 'b's\n    return bool(re.search('ab{2,3}', text))\n\n# Test the function with the provided test case\nassert text_match_two_three(\"ac\") == False\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 130,
+    "prompt": "Write a function to find the item with maximum frequency in a given list.",
+    "code": "from collections import Counter\n\ndef max_occurrences(lst):\n    # Count the occurrences of each item in the list\n    item_counts = Counter(lst)\n    # Find the item with the maximum frequency\n    max_item = max(item_counts, key=item_counts.get)\n    return max_item\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 426,
+    "prompt": "Write a function to filter odd numbers.",
+    "code": "def filter_oddnumbers(numbers):\n    return [num for num in numbers if num % 2 != 0]\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 12,
+    "prompt": "Write a function to sort a given matrix in ascending order according to the sum of its rows.",
+    "code": "def sort_matrix(matrix):\n    # Sort the matrix based on the sum of each row\n    matrix.sort(key=sum)\n    return matrix\n\n# Test the function with the provided test case\nassert sort_matrix([[1, 2, 3], [2, 4, 5], [1, 1, 1]]) == [[1, 1, 1], [1, 2, 3], [2, 4, 5]]\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 411,
+    "prompt": "Write a function to convert the given snake case string to camel case string.",
+    "code": "def snake_to_camel(snake_str):\n    return ''.join(word.capitalize() or '_' for word in snake_str.split('_'))\n\n# Test the function with the provided test case\nassert snake_to_camel('android_tv') == 'AndroidTv'\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 425,
+    "prompt": "Write a function to count the number of sublists containing a particular element.",
+    "code": "def count_element_in_list(lists, element):\n    count = 0\n    for sub in lists:\n        if element in sub:\n            count += 1\n    return count\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 93,
+    "prompt": "Write a function to calculate the value of 'a' to the power 'b'.",
+    "code": "def power(a, b):\n    result = 1\n    for _ in range(b):\n        result *= a\n    return result\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 393,
+    "prompt": "Write a function to find the list with maximum length.",
+    "code": "def max_length_list(lists):\n    # Initialize variables to keep track of the maximum length and the list with that length\n    max_length = 0\n    max_list = []\n    \n    # Iterate through each list in the input list\n    for lst in lists:\n        # Check if the current list has a greater length than the previously recorded maximum\n        if len(lst) > max_length:\n            max_length = len(lst)\n            max_list = lst\n    \n    # Return a tuple containing the maximum length and the list itself\n    return (max_length, max_list)\n\n# Test the function with the provided test case\nassert max_length_list([[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]]) == (3, [13, 15, 17])\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 461,
+    "prompt": "Write a python function to count the upper case characters in a given string.",
+    "code": "def upper_ctr(str1):\n    # Count uppercase characters using the sum of 1 for each uppercase character\n    return sum(1 for char in str1 if char.isupper())\n",
+    "passed": false,
+    "error": "Failed: assert upper_ctr('PYthon') == 1\nTraceback (most recent call last):\n  File \"<string>\", line 6, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 163,
+    "prompt": "Write a function to calculate the area of a regular polygon given the length and number of its sides.",
+    "code": "import math\ndef area_polygon(sides, length):\n  # The formula for the area of a regular polygon is (sides * side^2) / (4 * tan(pi / sides))\n  area = (sides * length ** 2) / (4 * math.tan(math.pi / sides))\n  return area\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 441,
+    "prompt": "Write a function to find the surface area of a cube of a given size.",
+    "code": "def surfacearea_cube(a):\n    return 6 * a ** 2\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 92,
+    "prompt": "Write a function to check whether the given number is undulating or not.",
+    "code": "def is_undulating(n):\n    str_n = str(n)\n    if len(str_n) < 3:\n        return False\n    for i in range(1, len(str_n) - 1):\n        if str_n[i] != str_n[i - 1] and str_n[i] != str_n[i + 1]:\n            return False\n    return True\n",
+    "passed": false,
+    "error": "Failed: assert is_undulating(1212121) == True\nTraceback (most recent call last):\n  File \"<string>\", line 11, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 457,
+    "prompt": "Write a python function to find the sublist having minimum length.",
+    "code": "def Find_Min(List):\r\n    minimum = min(List, key=len)\r\n    return minimum\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 412,
+    "prompt": "Write a python function to remove odd numbers from a given list.",
+    "code": "def remove_odd(numbers):\n    # Filter out odd numbers using list comprehension\n    return [num for num in numbers if num % 2 == 0]\n\n# Test the function with the provided test case\nassert remove_odd([1,2,3]) == [2]\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 162,
+    "prompt": "Write a function to calculate the sum (n - 2*i) from i=0 to n // 2, for instance n + (n-2) + (n-4)... (until n-x =< 0).",
+    "code": "def sum_series(n):\n    if n < 0:\n        return 0\n    return (n + (n - 2 * (n // 2))) * n // 2\n",
+    "passed": false,
+    "error": "Failed: assert sum_series(6) == 12\nTraceback (most recent call last):\n  File \"<string>\", line 7, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 471,
+    "prompt": "Write a python function to find the product of the array multiplication modulo n.",
+    "code": "def find_remainder(arr, n):\n    product = 1\n    for num in arr:\n        product = (product * num) % n\n    return product\n\n# Test the function with the provided test case\nassert find_remainder([100, 10, 5, 25, 35, 14], 11) == 9\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 458,
+    "prompt": "Write a function to find the area of a rectangle.",
+    "code": "def rectangle_area(length, width):\n    return length * width\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 223,
+    "prompt": "Write a function that takes in a sorted array, its length (n), and an element and returns whether the element is the majority element in the given sorted array. (The majority element is the element that occurs more than n/2 times.)",
+    "code": "def is_majority(arr, n, ele):\n    count = 0\n    for i in range(n):\n        if arr[i] == ele:\n            count += 1\n    return count > n // 2\n",
+    "passed": false,
+    "error": "Failed: assert is_majority([1, 1, 2, 2], 5, 1) == False\nTraceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n  File \"<string>\", line 5, in is_majority\nIndexError: list index out of range\n"
+  },
+  {
+    "task_id": 74,
+    "prompt": "Write a function to check whether it follows the sequence given in the patterns array.",
+    "code": "def is_samepatterns(sequence, patterns):\n    # Compare each element in the sequence with the corresponding element in the patterns array\n    for i in range(len(sequence)):\n        # Check if the elements are equal or if they are both 'a' or both 'b'\n        if sequence[i] != patterns[i] and (sequence[i] != 'a' or patterns[i] != 'a') and (sequence[i] != 'b' or patterns[i] != 'b'):\n            return False\n    return True\n\n# Test the function with the provided test case\nassert is_samepatterns([\"red\", \"green\", \"green\"], [\"a\", \"b\", \"b\"]) == True\n",
+    "passed": false,
+    "error": "Failed: assert is_samepatterns([\"red\",\"green\",\"green\"], [\"a\", \"b\", \"b\"])==True\nTraceback (most recent call last):\n  File \"<string>\", line 11, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 167,
+    "prompt": "Write a python function to find the smallest power of 2 greater than or equal to n.",
+    "code": "import math\n\ndef next_power_of_2(n):\n    # Calculate the ceiling of the logarithm base 2 of n, then round up to the nearest integer\n    return 2 ** math.ceil(math.log2(n))\n",
+    "passed": false,
+    "error": "Failed: assert next_power_of_2(0) == 1\nTraceback (most recent call last):\n  File \"<string>\", line 8, in <module>\n  File \"<string>\", line 6, in next_power_of_2\nValueError: math domain error\n"
+  },
+  {
+    "task_id": 164,
+    "prompt": "Write a function to determine if the sum of the divisors of two integers are the same.",
+    "code": "def are_equivalent(x, y):\n    # Helper function to calculate the sum of divisors of a number\n    def sum_of_divisors(n):\n        divisors_sum = 0\n        for i in range(1, n + 1):\n            if n % i == 0:\n                divisors_sum += i\n        return divisors_sum\n    \n    # Calculate the sum of divisors for both x and y\n    sum_x = sum_of_divisors(x)\n    sum_y = sum_of_divisors(y)\n    \n    # Compare the sums and return the result\n    return sum_x == sum_y\n",
+    "passed": false,
+    "error": "Failed: assert are_equivalent(23, 47) == True\nTraceback (most recent call last):\n  File \"<string>\", line 18, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 454,
+    "prompt": "Write a function that matches a word containing 'z'.",
+    "code": "import re\n\ndef text_match_wordz(text):\n    # Use regular expression to search for a word containing 'z' but not at the start or end\n    return bool(re.search(r'\\Bz\\B', text))\n",
+    "passed": false,
+    "error": "Failed: assert text_match_wordz(\"pythonz.\")==True\nTraceback (most recent call last):\n  File \"<string>\", line 8, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 126,
+    "prompt": "Write a python function to find the sum of common divisors of two given numbers.",
+    "code": "def sum(x, y):\n    def gcd(a, b):\n        while b:\n            a, b = b, a % b\n        return a\n\n    common_divisors_sum = 0\n    for i in range(1, gcd(x, y) + 1):\n        if x % i == 0 and y % i == 0:\n            common_divisors_sum += i\n    return common_divisors_sum\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 59,
+    "prompt": "Write a function to find the nth octagonal number.",
+    "code": "def is_octagonal(n): \n    return int(n * (3 * n - 2) / 2) \n",
+    "passed": false,
+    "error": "Failed: assert is_octagonal(5) == 65\nTraceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 401,
+    "prompt": "Write a function to perform index wise addition of tuple elements in the given two nested tuples.",
+    "code": "def add_nested_tuples(test_tup1, test_tup2):\n    # Use zip to iterate over both nested tuples element-wise and add them\n    result = tuple(tuple(ele1 + ele2 for ele1, ele2 in zip(sublist1, sublist2)) for sublist1, sublist2 in zip(test_tup1, test_tup2))\n    return result\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 248,
+    "prompt": "Write a function that takes in an integer n and calculates the harmonic sum of n-1.",
+    "code": "import math\n\ndef harmonic_sum(n):\n    if n == 1:\n        return 0\n    else:\n        return 1 / n + harmonic_sum(n - 1)\n\n# Test the function with the provided test case\nassert math.isclose(harmonic_sum(7), 2.5928571428571425, rel_tol=0.001)\n",
+    "passed": false,
+    "error": "Failed: assert math.isclose(harmonic_sum(7), 2.5928571428571425, rel_tol=0.001)\nTraceback (most recent call last):\n  File \"<string>\", line 11, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 271,
+    "prompt": "Write a python function that takes in an integer n and finds the sum of the first n even natural numbers that are raised to the fifth power.",
+    "code": "def even_Power_Sum(n):\n    # Calculate the sum of the fifth power of the first n even natural numbers\n    return sum((2 * i) ** 5 for i in range(n))\n",
+    "passed": false,
+    "error": "Failed: assert even_Power_Sum(2) == 1056\nTraceback (most recent call last):\n  File \"<string>\", line 6, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 84,
+    "prompt": "Write a function to find the nth number in the newman conway sequence.",
+    "code": "def sequence(n):\n    if n == 1 or n == 2:\n        return 1\n    a, b = 1, 1\n    for _ in range(3, n + 1):\n        next_value = a + b\n        a, b = b, next_value\n    return next_value\n\n# Test the function with the provided test case\nassert sequence(10) == 6\n",
+    "passed": false,
+    "error": "Failed: assert sequence(10) == 6\nTraceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 222,
+    "prompt": "Write a function to check if all the elements in tuple have same data type or not.",
+    "code": "def check_type(test_tup):\n    return all(isinstance(i, type(test_tup[0])) for i in test_tup)\n\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 69,
+    "prompt": "Write a function to check whether a list contains the given sublist or not.",
+    "code": "def is_sublist(main_list, sublist):\n    return sublist in main_list\n",
+    "passed": false,
+    "error": "Failed: assert is_sublist([2,4,3,5,7],[4,3])==True\nTraceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 276,
+    "prompt": "Write a function that takes in the radius and height of a cylinder and returns the the volume.",
+    "code": "import math\n\ndef volume_cylinder(radius, height):\n    volume = math.pi * radius**2 * height\n    return volume\n\n# Test the function with the provided test case\nassert math.isclose(volume_cylinder(10, 5), 1570.7500000000002, rel_tol=0.001)\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 135,
+    "prompt": "Write a function to find the nth hexagonal number.",
+    "code": "def hexagonal_num(n): \n    return n * (2 * n - 1) \n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 297,
+    "prompt": "Write a function to flatten a given nested list structure.",
+    "code": "def flatten_list(nested_list):\n    return [item for sublist in nested_list for item in (flatten_list(sublist) if isinstance(sublist, list) else [sublist])]\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 295,
+    "prompt": "Write a function to return the sum of all divisors of a number.",
+    "code": "def sum_div(n):\n    total = 0\n    for i in range(1, n + 1):\n        if n % i == 0:\n            total += i\n    return total\n",
+    "passed": false,
+    "error": "Failed: assert sum_div(8)==7\nTraceback (most recent call last):\n  File \"<string>\", line 9, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 168,
+    "prompt": "Write a function to count the number of occurrences of a number in a given list.",
+    "code": "def frequency(lst, num):\n    # Initialize a counter to 0\n    count = 0\n    \n    # Loop through each element in the list\n    for element in lst:\n        # If the current element matches the number, increment the counter\n        if element == num:\n            count += 1\n    \n    # Return the total count of occurrences\n    return count\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 282,
+    "prompt": "Write a function to subtract two lists element-wise.",
+    "code": "def sub_list(list1, list2):\n    # Use zip to iterate over both lists simultaneously and apply the subtraction operation\n    return [x - y for x, y in zip(list1, list2)]\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 102,
+    "prompt": "Write a function to convert a snake case string to camel case string.",
+    "code": "def snake_to_camel(snake_str):\n    # Split the snake case string by underscores\n    words = snake_str.split('_')\n    # Capitalize the first letter of each word and join them together\n    camel_str = ''.join(word.capitalize() for word in words)\n    return camel_str\n\n# Test the function with the provided test case\nassert snake_to_camel('python_program') == 'PythonProgram'\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 395,
+    "prompt": "Write a python function to find the first non-repeated character in a given string.",
+    "code": "def first_non_repeating_character(s):\n    char_count = {}\n    for char in s:\n        if char in char_count:\n            char_count[char] += 1\n        else:\n            char_count[char] = 1\n    for char in s:\n        if char_count[char] == 1:\n            return char\n    return None\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 66,
+    "prompt": "Write a python function to count the number of positive numbers in a list.",
+    "code": "def pos_count(numbers):\n    return sum(1 for number in numbers if number > 0)\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 418,
+    "prompt": "Write a python function to find the element of a list having maximum length.",
+    "code": "def Find_Max(lst):\n    # Initialize the maximum length and the maximum length element\n    max_len = 0\n    max_element = None\n    # Iterate through each sublist in the list\n    for sublist in lst:\n        # Check if the current sublist's length is greater than the maximum length\n        if len(sublist) > max_len:\n            # Update the maximum length and the maximum length element\n            max_len = len(sublist)\n            max_element = sublist\n    return max_element\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 309,
+    "prompt": "Write a python function to find the maximum of two numbers.",
+    "code": "def maximum(a, b):\n    return a if a > b else b\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 115,
+    "prompt": "Write a function to check whether all dictionaries in a list are empty or not.",
+    "code": "def empty_dit(list_of_dicts):\n    return all(not d for d in list_of_dicts)\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 133,
+    "prompt": "Write a function to calculate the sum of the negative numbers of a given list of numbers.",
+    "code": "def sum_negativenum(nums):\n    return sum(x for x in nums if x < 0)\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 438,
+    "prompt": "Write a function to count bidirectional tuple pairs.",
+    "code": "def count_bidirectional(test_list):\n    # Convert the list of tuples to a set of tuples to remove duplicates\n    unique_pairs = set(test_list)\n    \n    # Count the number of pairs where the reverse of the pair is also in the set\n    bidirectional_count = sum(1 for pair in unique_pairs if (pair[1], pair[0]) in unique_pairs)\n    \n    return bidirectional_count\n\n# Test the function with the provided test case\nassert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)]) == 3\n",
+    "passed": false,
+    "error": "Failed: assert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)] ) == 3\nTraceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 456,
+    "prompt": "Write a function to reverse each string in a given list of string values.",
+    "code": "def reverse_string_list(string_list):\n    return [s[::-1] for s in string_list]\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 75,
+    "prompt": "Write a function to find tuples which have all elements divisible by k from the given list of tuples.",
+    "code": "def find_tuples(test_tup, k):\n    # Use a list comprehension to filter tuples where all elements are divisible by k\n    res = [tup for tup in test_tup if all(ele % k == 0 for ele in tup)]\n    return res\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 437,
+    "prompt": "Write a function to remove odd characters in a string.",
+    "code": "def remove_odd(s):\n    return ''.join(char for char in s if ord(char) % 2 == 0)\n",
+    "passed": false,
+    "error": "Failed: assert remove_odd(\"python\")==(\"yhn\")\nTraceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 432,
+    "prompt": "Write a function to find the median length of a trapezium.",
+    "code": "def median_trapezium(base1, base2, height):\n    # Calculate the median length\n    median_length = (base1 + base2) / 2\n    return median_length\n\n# Test the function with the provided test case\nassert median_trapezium(15, 25, 35) == 20\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 247,
+    "prompt": "Write a function to find the length of the longest palindromic subsequence in the given string.",
+    "code": "def lps(s):\n    n = len(s)\n    # Create a 2D DP table to store lengths of longest palindromic subsequence\n    dp = [[0] * n for _ in range(n)]\n    \n    # All substrings of length 1 are palindromes\n    for i in range(n):\n        dp[i][i] = 1\n    \n    # Build the dp table\n    for length in range(2, n + 1):\n        for start in range(n - length + 1):\n            end = start + length - 1\n            if s[start] == s[end]:\n                dp[start][end] = 2 + dp[start + 1][end - 1]\n            else:\n                dp[start][end] = max(dp[start][end - 1], dp[start + 1][end])\n    \n    # The length of the longest palindromic subsequence is in dp[0][n-1]\n    return dp[0][n - 1]\n\n# Test the function with the provided test case\nassert lps(\"TENS FOR TENS\") == 5\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 300,
+    "prompt": "Write a function to find the count of all binary sequences of length 2n such that sum of first n bits is same as sum of last n bits.",
+    "code": "import math\n\ndef count_binary_seq(n):\n    return 2 ** n\n",
+    "passed": false,
+    "error": "Failed: assert math.isclose(count_binary_seq(2), 6.0, rel_tol=0.001)\nTraceback (most recent call last):\n  File \"<string>\", line 7, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 170,
+    "prompt": "Write a function to find the sum of numbers in a list within a range specified by two indices.",
+    "code": "def sum_range_list(nums, start, end):\n    # Ensure the start index is less than or equal to the end index\n    if start > end:\n        return 0\n    \n    # Calculate the sum of numbers within the specified range\n    return sum(nums[start:end + 1])\n\n# Test the function with the provided test case\nassert sum_range_list([2, 1, 5, 6, 8, 3, 4, 9, 10, 11, 8, 12], 8, 10) == 29\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 94,
+    "prompt": "Given a list of tuples, write a function that returns the first value of the tuple with the smallest second value.",
+    "code": "def index_minimum(test_list):\n    return min(test_list, key=lambda x: x[1])[0]\nassert index_minimum([('Rash', 143), ('Manjeet', 200), ('Varsha', 100)]) == 'Varsha'\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 171,
+    "prompt": "Write a function to find the perimeter of a regular pentagon from the length of its sides.",
+    "code": "def perimeter_pentagon(side_length):\n    # The perimeter of a regular pentagon is 5 times the length of one side\n    return 5 * side_length\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 166,
+    "prompt": "Write a function that counts the number of pairs of integers in a list that xor to an even number.",
+    "code": "def find_even_pair(arr):\r\n    count = 0\r\n    for i in range(len(arr)):\r\n        for j in range(i + 1, len(arr)):\r\n            if (arr[i] ^ arr[j]) % 2 == 0:\r\n                count += 1\r\n    return count\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 106,
+    "prompt": "Write a function to append the given list to the given tuples.",
+    "code": "def add_lists(test_list, test_tup):\n    # Convert both the list and the tuple to sets and then to a tuple\n    test_list = set(test_list)\n    test_tup = set(test_tup)\n    # Convert the set back to a tuple\n    test_tup = tuple(test_tup)\n    # Concatenate the list and the tuple\n    result = test_tup + tuple(test_list)\n    return result\n",
+    "passed": false,
+    "error": "Failed: assert add_lists([6, 7, 8], (10, 11)) == (10, 11, 6, 7, 8)\nTraceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 127,
+    "prompt": "Write a function to multiply two integers.",
+    "code": "def multiply_int(a, b):\n    return a * b\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 305,
+    "prompt": "Write a function to return two words from a list of words starting with letter 'p'.",
+    "code": "def start_withp(words):\n    # Filter words starting with 'p'\n    filtered_words = [word for word in words if word.startswith('p')]\n    # Return the first two words from the filtered list\n    return filtered_words[0], filtered_words[1]\n",
+    "passed": false,
+    "error": "Failed: assert start_withp([\"Python PHP\", \"Java JavaScript\", \"c c++\"])==('Python', 'PHP')\nTraceback (most recent call last):\n  File \"<string>\", line 8, in <module>\n  File \"<string>\", line 6, in start_withp\nIndexError: list index out of range\n"
+  },
+  {
+    "task_id": 67,
+    "prompt": "Write a function to find the number of ways to partition a set of Bell numbers.",
+    "code": "def bell_number(n):\n    # Initialize a 2D list to store Bell numbers\n    bell = [[0 for _ in range(n + 1)] for _ in range(n + 1)]\n    bell[0][0] = 1  # Base case: 1 way to partition an empty set\n\n    # Fill the Bell triangle\n    for i in range(1, n + 1):\n        bell[i][0] = bell[i - 1][i - 1]\n        for j in range(1, i + 1):\n            bell[i][j] = bell[i - 1][j - 1] + bell[i][j - 1]\n\n    # The result is the Bell number for the set of size n\n    return bell[n][0]\n\n# Test the function\nassert bell_number(2) == 2\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 292,
+    "prompt": "Write a python function to find quotient of two numbers (rounded down to the nearest integer).",
+    "code": "def find(a, b):\n    return a // b\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 389,
+    "prompt": "Write a function to find the n'th lucas number.",
+    "code": "def find_lucas(n):\n    if n == 0:\n        return 2\n    elif n == 1:\n        return 1\n    else:\n        a, b = 2, 1\n        for _ in range(2, n + 1):\n            a, b = b, a + b\n        return b\n\n# Test the function with the provided test case\nassert find_lucas(9) == 76\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 96,
+    "prompt": "Write a python function to find the number of divisors of a given integer.",
+    "code": "def divisor(n):\n    count = 0\n    for i in range(1, n + 1):\n        if n % i == 0:\n            count += 1\n    return count\n\n# Test the function with the provided test case\nassert divisor(15) == 4\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 270,
+    "prompt": "Write a python function to find the sum of even numbers at even positions of a list.",
+    "code": "def sum_even_and_even_index(arr):\n    return sum(x for i, x in enumerate(arr) if i % 2 == 0 and x % 2 == 0)\n\n# Test the function with the provided test case\nassert sum_even_and_even_index([5, 6, 12, 1, 18, 8]) == 30\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 475,
+    "prompt": "Write a function to sort a dictionary by value.",
+    "code": "def sort_counter(counter):\n    return sorted(counter.items(), key=lambda item: item[1])\n",
+    "passed": false,
+    "error": "Failed: assert sort_counter({'Math':81, 'Physics':83, 'Chemistry':87})==[('Chemistry', 87), ('Physics', 83), ('Math', 81)]\nTraceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 312,
+    "prompt": "Write a function to find the volume of a cone.",
+    "code": "import math\n\ndef volume_cone(r, h):\n    # Calculate the volume using the formula (1/3) * \u03c0 * r^2 * h\n    volume = (1/3) * math.pi * r**2 * h\n    return volume\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 249,
+    "prompt": "Write a function to find the intersection of two arrays.",
+    "code": "def intersection_array(arr1, arr2):\n    # Convert both lists to sets to remove duplicates and perform intersection\n    set1 = set(arr1)\n    set2 = set(arr2)\n    # Find the intersection of the two sets\n    intersection = set1.intersection(set2)\n    # Convert the set back to a list and return it\n    return list(intersection)\n",
+    "passed": false,
+    "error": "Failed: assert intersection_array([1, 2, 3, 5, 7, 8, 9, 10],[1, 2, 4, 8, 9])==[1, 2, 8, 9]\nTraceback (most recent call last):\n  File \"<string>\", line 11, in <module>\nAssertionError\n"
+  },
+  {
+    "task_id": 392,
+    "prompt": "Write a function to find the maximum sum possible by using the given equation f(n) = max( (f(n/2) + f(n/3) + f(n/4) + f(n/5)), n).",
+    "code": "def get_max_sum(n):\n    # Base case: if n is 0, return 0\n    if n == 0:\n        return 0\n    # Recursive case: compute the maximum sum by considering all possible divisors\n    return max(get_max_sum(n // 2) + get_max_sum(n // 3) + get_max_sum(n // 4) + get_max_sum(n // 5), n)\n\n# Test the function with the provided test case\nassert get_max_sum(60) == 106\n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "task_id": 128,
+    "prompt": "Write a function to find words that are longer than n characters from a given list of words.",
+    "code": "def long_words(n, s):\n    # Split the string into words and filter out those with length greater than n\n    return [word for word in s.split() if len(word) > n]\n",
+    "passed": true,
+    "error": ""
+  }
+]
