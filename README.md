@@ -17,12 +17,17 @@ A small coding agent that solves Python problems, checks its own code with tests
 
 Data: [MBPP](https://huggingface.co/datasets/google-research-datasets/mbpp) (sanitized version).
 
-| Test on 100 unseen problems | Score |
-|---|---|
-| Without memory | **70%** |
-| With memory | **64%** |
+| Problems not used for memory | Without memory | With memory |
+|---|---|---|
+| Validation (43) | **81%** (35/43) | **67%** (29/43) |
+| Test (random 100) | **70%** | **64%** |
 
-Memory fixed 9 problems and broke 15. A gap this size can happen by chance (sign test, p = 0.31), so the result shows no improvement, but it does not prove that memory hurts.
+On the test set, memory fixed 9 problems and broke 15. That gap alone could be chance (sign test, p = 0.31). Across both sets it fixed 11 and broke 23 (p = 0.06), so memory did not help and may have hurt.
+
+### What went wrong
+
+- **A closer match did not mean a better example.** When the best similarity score was 0.5 or higher, memory fixed 4 problems and broke 18. Below 0.5, it fixed 7 and broke 5.
+- **Most failures could have been caught.** Without memory, 26 of the 30 test failures failed the one test the agent was shown, but it never checked before answering.
 
 ## Limitations
 
@@ -34,7 +39,7 @@ Memory fixed 9 problems and broke 15. A gap this size can happen by chance (sign
 
 ## Next steps
 
-- Use memory only when the match is strong
+- Let the agent run the visible test and retry before answering
 - Search by meaning, using embeddings
 - Run each problem several times
 - Try a larger model
